@@ -1,6 +1,6 @@
 [versions]
-groovy = "4.0.18"
-postgres = "42.7.2"
+groovy = "4.0.29"
+postgres = "42.7.8"
 spock = "2.3-groovy-4.0"
 
 [libraries]
@@ -14,10 +14,8 @@ spockSpring = { module = "org.spockframework:spock-spring", version.ref = "spock
 springBootConfigurationProcessor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
 springBootDevTools = { module = "org.springframework.boot:spring-boot-devtools" }
 springBootStarterActuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
-springBootStarterDataJpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
 springBootStarterSecurity = { module = "org.springframework.boot:spring-boot-starter-security" }
 springBootStarterTest = { module = "org.springframework.boot:spring-boot-starter-test" }
-springBootStarterThymeleaf = { module = "org.springframework.boot:spring-boot-starter-thymeleaf" }
 springBootStarterValidation = { module = "org.springframework.boot:spring-boot-starter-validation" }
 springBootStarterWeb = { module = "org.springframework.boot:spring-boot-starter-web" }
 springSecurityTest = { module = "org.springframework.security:spring-security-test" }
@@ -25,8 +23,9 @@ springSecurityTest = { module = "org.springframework.security:spring-security-te
 [bundles]
 groovyApp = ["groovy", "groovyDatetime"]
 testing = ["groovyTest", "spockCore", "spockSpring", "springBootStarterTest"]
-springBootStarterApp = ["springBootStarterActuator", "springBootStarterSecurity", "springBootStarterThymeleaf", "springBootStarterDataJpa", "springBootStarterValidation", "springBootStarterWeb"]
+springBootStarterApp = ["springBootStarterActuator", "springBootStarterSecurity", "springBootStarterValidation", "springBootStarterWeb"]
 
 [plugins]
-springBoot = { id = "org.springframework.boot", version = "3.2.3" }
-springDependencyManagement = { id = "io.spring.dependency-management", version = "1.1.4" }
+dockerPublish = { id = "de.europace.docker-publish", version = "2.0.17" }
+springBoot = { id = "org.springframework.boot", version = "3.5.8" }
+springDependencyManagement = { id = "io.spring.dependency-management", version = "1.1.7" }

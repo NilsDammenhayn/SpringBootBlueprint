@@ -5,6 +5,7 @@ val dependencyVersions: List<String> = listOf(
 val dependencyGroupVersions: Map<String, String> = emptyMap()
 
 plugins {
+  alias(libs.plugins.dockerPublish)
   alias(libs.plugins.springBoot)
   alias(libs.plugins.springDependencyManagement)
   groovy
@@ -50,6 +51,11 @@ tasks {
   }
 }
 
+dockerPublish {
+  organisation.set("dammenhayncorp")
+  imageName.set("springbootblueprint")
+}
+
 dependencies {
   implementation(libs.bundles.springBootStarterApp)
 
@@ -66,7 +72,7 @@ dependencies {
 
 tasks {
   wrapper {
-    gradleVersion = "8.6"
+    gradleVersion = "9.2.1"
     distributionType = Wrapper.DistributionType.ALL
   }
 }
