@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: Spring Boot Blueprint
+  autoconfigure: # prevents spring from showing default user password in logs on startup
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  groovy:
+    template:
+      check-template-location: false
+
+server:
+  port: 8080
+  error:
+    whitelabel:
+      enabled: true
+  tomcat:
+    accesslog:
+      enabled: true
+
+logging:
+  config: classpath:config/logging/logback-spring.xml
+
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: health, info, metrics, prometheus

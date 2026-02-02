@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "foo": {
+      "type": "integer"
+    },
+    "bar": {
+      "type": "integer"
+    }
+  },
+  "additionalProperties": false
+}
